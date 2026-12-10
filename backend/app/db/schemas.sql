@@ -45,13 +45,15 @@ create table if not exists purchase_order_items(
     unique(purchase_order_id, product_id)
 );
 
-create table if not exists invoices(
-    invoice_id serial primary key,
-    customer_id int not null references customers(customer_id),
-    invoice_date date not null,
-    due_date date not null,
-    total_amount numeric(12,2) not null check(total_amount >=0),
-    check(due_date >= invoice_date)
+CREATE TABLE invoices (
+    invoice_id SERIAL PRIMARY KEY,
+    purchase_order_id INT NOT NULL
+    REFERENCES purchase_orders(purchase_order_id),
+    invoice_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    total_amount NUMERIC(12,2) NOT NULL
+        CHECK (total_amount > 0),
+    CHECK (due_date >= invoice_date)
 );
 
 create table if not exists invoice_items(

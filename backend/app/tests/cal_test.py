@@ -11,11 +11,11 @@ from backend.app.services.calculator import (
 def test_calculate_outstanding():
 
     result = calculateFinance(
-        Decimal("50000"),
-        Decimal("20000")
+        Decimal("50000.00"),
+        Decimal("20000.00")
     )
 
-    assert result == Decimal("30000")
+    assert result == Decimal("30000.00")
 
 
 def test_payment_cannot_exceed_purchase():
@@ -23,6 +23,13 @@ def test_payment_cannot_exceed_purchase():
     with pytest.raises(InvalidPaymentError):
 
         calculateFinance(
-            Decimal("50000"),
-            Decimal("60000")
+            Decimal("50000.00"),
+            Decimal("60000.00")
+        )
+
+def test_amount_cannot_be_negative():
+    with pytest.raises(ValueError,match="Amounts cannot be negative"):
+        calculateFinance(
+            Decimal("50000.00"),
+            Decimal("-1000.00")
         )

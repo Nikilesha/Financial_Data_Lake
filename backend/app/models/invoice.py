@@ -5,7 +5,7 @@ from decimal import Decimal
 @dataclass
 class Invoice:
     invoice_id : int
-    customer_id :int
+    purchase_order_id: int
     invoice_date:date
     due_date:date
     total_amount:Decimal
