@@ -1,9 +1,9 @@
-create table if not exists roles(
+create table roles(
     role_id serial primary key,
     role_name varchar(80) unique not null
 );
 
-create table if not exists users(
+create table users(
     user_id serial primary key,
     username varchar(100) not null,
     email varchar(100) unique not null,
@@ -11,33 +11,33 @@ create table if not exists users(
     role_id int not null references roles(role_id)
 );
 
-create table if not exists customers(
+create table customers(
     customer_id serial primary key,
     customer_name varchar(150) not null,
     email varchar(255 )unique,
     phone varchar(20)
 );
 
-create table if not exists vendors(
+create table vendors(
     vendor_id serial primary key,
     vendor_name varchar(150) not null,
     email varchar(255) not null,
     phone varchar(20)
 );
 
-create table if not exists products(
+create table products(
     product_id serial primary key,
     product_name varchar(150)not null,
     unit_price numeric(12,2) not null check(unit_price>=0)
 );
 
-create table if not exists purchase_orders(
+create table purchase_orders(
     purchase_order_id serial primary key,
     vendor_id int not null references vendors(vendor_id),
     order_date date not null,
     status varchar(30) not null check (status in('created','approved','completed','cancelled'))
 );
-create table if not exists purchase_order_items(
+create table purchase_order_items(
     purchase_order_item_id serial primary key,
     purchase_order_id int not null references purchase_orders(purchase_order_id),
     product_id int not null references products(product_id),
@@ -56,7 +56,7 @@ CREATE TABLE invoices (
     CHECK (due_date >= invoice_date)
 );
 
-create table if not exists invoice_items(
+create table invoice_items(
     invoice_items_id serial primary key,
     invoice_id int not null references invoices(invoice_id),
     product_id int not null references products(product_id),
@@ -65,7 +65,7 @@ create table if not exists invoice_items(
     unique(invoice_id, product_id)
 );
 
-create table if not exists payments(
+create table payments(
     payment_id serial primary key,
     invoice_id int not null references invoices(invoice_id),
     payment_date date not null,
