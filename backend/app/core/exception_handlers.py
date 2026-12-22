@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from backend.app.core.logging_config import logger
+from app.core.logging_config import logger
 
 def register_exception_handlers(app:FastAPI):
     @app.exception_handler(IntegrityError)

@@ -2,7 +2,7 @@ from datetime import date
 from decimal import Decimal
 import pytest
 
-from backend.app.models.invoice import Invoice
+from app.models.invoice import Invoice
 
 def make_invoice():
     return Invoice(

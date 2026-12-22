@@ -2,7 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 
-from backend.app.schemas.customer import CustomerCreate, CustomerResponse
+from app.schemas.customer import CustomerCreate, CustomerResponse
 
 def test_valid_customer():
     customer = CustomerCreate(

@@ -2,7 +2,7 @@ from sqlalchemy import Integer,String,Numeric,CheckConstraint
 from sqlalchemy.orm import Mapped,mapped_column
 from decimal import Decimal
 
-from backend.app.db.base import Base
+from app.db.base import Base
 
 class Product(Base):
     __tablename__  = "products"

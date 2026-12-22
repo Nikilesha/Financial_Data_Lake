@@ -3,9 +3,9 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
-from backend.app.db.base import Base
-from backend.app.db import orm_models
-from backend.app.db.session import engine,DATABASE_URL
+from app.db.base import Base
+from app.db import orm_models
+from app.db.session import engine,DATABASE_URL
 
 from alembic import context
 

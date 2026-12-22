@@ -1,5 +1,5 @@
 from decimal import Decimal
-from backend.app.core.exceptions import InvalidPaymentError
+from app.core.exceptions import InvalidPaymentError
 
 
 def calculateFinance(total_amount:Decimal,paid_amount:Decimal) -> Decimal:

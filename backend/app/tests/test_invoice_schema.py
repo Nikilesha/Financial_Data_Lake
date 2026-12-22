@@ -3,7 +3,7 @@ from datetime import date
 from decimal import Decimal
 from pydantic import ValidationError
 
-from backend.app.schemas.invoice import InvoiceCreate, InvoiceResponse
+from app.schemas.invoice import InvoiceCreate, InvoiceResponse
 
 def test_valid_invoice():
     invoice = InvoiceCreate(

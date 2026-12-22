@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from backend.app.schemas.vendors import VendorCreate, VendorResponse
+from app.schemas.vendors import VendorCreate, VendorResponse
 
 def test_valid_vendor():
     vendor = VendorCreate(
@@ -28,7 +28,7 @@ def test_invalid_vendor_email():
 def test_vendor_response():
     vendor = VendorResponse(
         vendor_id=1,
-        vendor_nmae="ABC",
+        vendor_name="ABC",
         email="abc@gmail.com",
         phone="1234567890"
     )

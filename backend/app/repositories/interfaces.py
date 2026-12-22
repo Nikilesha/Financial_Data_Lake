@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from backend.app.models.invoice import Invoice
+from app.models.invoice import Invoice
 
 class InvoiceRepository(Protocol):
     def save(self,invoice:Invoice) -> None:

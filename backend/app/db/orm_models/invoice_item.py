@@ -9,7 +9,7 @@ from sqlalchemy import (
 
 from sqlalchemy.orm import Mapped,mapped_column
 
-from backend.app.db.base import Base
+from app.db.base import Base
 
 class InvoiceItem(Base):
     __tablename__ = "invoice_items"

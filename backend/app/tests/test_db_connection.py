@@ -1,5 +1,5 @@
 from sqlalchemy import text
-from backend.app.db.session import engine
+from app.db.session import engine
 
 
 def test_database_connection():

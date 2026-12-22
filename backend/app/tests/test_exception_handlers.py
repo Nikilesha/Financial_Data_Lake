@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from backend.app.core.exception_handlers import register_exception_handlers
+from app.core.exception_handlers import register_exception_handlers
 
 
 app = FastAPI()

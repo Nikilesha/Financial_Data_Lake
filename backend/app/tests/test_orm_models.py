@@ -1,5 +1,5 @@
-from backend.app.db.base import Base
-from backend.app.db.orm_models import Customer, Vendor,Product,PurchaseOrder,PurchaseOrderItem,Invoice,InvoiceItem,Payment
+from app.db.base import Base
+from app.db.orm_models import Customer, Vendor,Product,PurchaseOrder,PurchaseOrderItem,Invoice,InvoiceItem,Payment
 
 
 def test_customer_table_registered():

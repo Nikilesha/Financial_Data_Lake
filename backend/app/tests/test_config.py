@@ -1,4 +1,4 @@
-from backend.app.core.config import settings
+from app.core.config import settings
 
 def test_application_settings():
     assert settings.app_name == "Enterprise Financial Intelligence Platform"

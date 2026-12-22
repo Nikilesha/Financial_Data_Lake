@@ -2,8 +2,8 @@ from decimal import Decimal
 
 import pytest
 
-from backend.app.core.exceptions import InvalidPaymentError
-from backend.app.services.calculator import (
+from app.core.exceptions import InvalidPaymentError
+from app.services.calculator import (
     calculateFinance
 )
 
