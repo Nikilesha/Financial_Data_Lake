@@ -19,7 +19,7 @@ class InvoiceItem(Base):
             name = "check_invoice_item_quantity"
         ),
         CheckConstraint(
-            "unit_price>0",
+            "unit_price>=0",
             name="check_invoice_item_unit_price"
         ),
         UniqueConstraint(

@@ -26,6 +26,12 @@ def test_invoice_item_table_registered():
 def test_payment_table_registered():
     assert "payments" in Base.metadata.tables
 
+def test_role_table_registered():
+    assert "roles" in Base.metadata.tables
+
+def test_user_table_registered():
+    assert "users" in Base.metadata.tables
+
 def test_customer_columns():
     columns = Base.metadata.tables["customers"].columns
     assert "customer_id" in columns
@@ -38,7 +44,7 @@ def test_vendor_columns():
     assert "vendor_id" in columns
     assert "vendor_name" in columns
     assert "email" in columns
-    assert "phone"
+    assert "phone" in columns
 
 def test_product_columns():
     columns = Base.metadata.tables["products"].columns
@@ -94,3 +100,39 @@ def test_payment_amount_column():
     assert "amount" in columns
     assert "payment_date" in columns
     assert "payment_method" in columns
+
+
+def test_role_column():
+    columns = Base.metadata.tables["roles"].columns
+    assert "role_id" in columns
+    assert "role_name" in columns
+
+def test_role_name_is_unique():
+    column = Base.metadata.tables["roles"].columns["role_name"]
+
+    assert column.unique is True
+    assert column.nullable is False
+
+def test_user_column():
+    columns = Base.metadata.tables["users"].columns
+
+    assert "user_id" in columns
+    assert "username" in columns
+    assert "email" in columns
+    assert "password_hash" in columns
+    assert "role_id" in columns
+
+def test_user_email_is_unique():
+    columns = Base.metadata.tables["users"].columns["email"]
+
+    assert columns.unique is True
+    assert columns.nullable is False
+
+def test_user_role_foreign_key():
+    table = Base.metadata.tables["users"]
+
+    assert any(
+        fk.target_fullname == "roles.role_id"
+        for fk in table.foreign_keys
+    )
+    
